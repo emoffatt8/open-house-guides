@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Open This Weekend &mdash; ABODEslc</title>
+  <style>
+    @page { size: letter portrait; margin: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Century Gothic', 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      background: #ddd;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @media print {
+      html, body { width: 8.5in; height: 11in; }
+      body { background: white; padding: 0; }
+      .page {
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      background: white;
+      box-shadow: 0 6px 40px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── HEADER ─────────────────────────────── */
+    .header {
+      background: #32143f;
+      padding: 26px 52px 22px;
+      text-align: center;
+    }
+    .header-eyebrow {
+      font-size: 10pt;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #E098FF;
+      margin-bottom: 5px;
+    }
+    .header-title {
+      font-size: 39pt;
+      font-weight: bold;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.0;
+      margin-bottom: 7px;
+    }
+    .header-sub {
+      font-size: 11.5pt;
+      font-weight: bold;
+      color: #E8A820;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── TAGLINE ─────────────────────────────── */
+    .tagline-section {
+      background: #faf7fd;
+      padding: 14px 52px 13px;
+      text-align: center;
+      border-bottom: 2px solid #e8e0f0;
+    }
+    .tagline {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #32143f;
+      line-height: 1.18;
+      margin-bottom: 4px;
+    }
+    .tagline-sub {
+      font-size: 8.8pt;
+      color: #666;
+      line-height: 1.35;
+    }
+
+    /* ── FEATURES ────────────────────────────── */
+    .features-section {
+      padding: 16px 28px 14px;
+      display: flex;
+      gap: 12px;
+    }
+    .feature {
+      flex: 1;
+      background: #faf7fd;
+      border: 1.5px solid #e8e0f0;
+      border-radius: 9px;
+      padding: 14px 13px 15px;
+    }
+    .feature-num-wrap {
+      margin-bottom: 8px;
+    }
+    .feature-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: #7d57a0;
+      border: 1.5px solid #32143f;
+      border-radius: 50%;
+      color: white;
+      font-size: 10pt;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .feature-title {
+      font-size: 10.7pt;
+      font-weight: bold;
+      color: #32143f;
+      margin-bottom: 5px;
+    }
+    .feature-desc {
+      font-size: 8.6pt;
+      color: #555;
+      line-height: 1.42;
+    }
+
+    /* ── VISUAL MOCKS ────────────────────────── */
+    .visual-section {
+      padding: 0 28px 14px;
+      display: flex;
+      gap: 12px;
+    }
+    .mock-box {
+      flex: 1;
+      background: #4b305f;
+      border-radius: 11px;
+      padding: 14px 14px 13px;
+    }
+    .mock-box.filter-box {
+      background: #faf7fd;
+      border: 1.5px solid #eadcf7;
+      padding-bottom: 11px;
+    }
+    .mock-box.filter-box .mock-heading {
+      color: #7d57a0;
+      margin-bottom: 8px;
+    }
+    .mock-box.filter-box .mock-sublabel {
+      color: #7d57a0;
+      margin-top: 7px;
+      margin-bottom: 4px;
+    }
+    .mock-box.filter-box .chip {
+      background: #ffffff;
+      border-color: #d8c0ef;
+      color: #5f4378;
+    }
+    .mock-box.filter-box .chip.on {
+      background: #d58cff;
+      color: #32143f;
+      border-color: #d58cff;
+    }
+    .filter-top-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.55fr 0.55fr 1.35fr 0.8fr;
+      gap: 6px;
+      margin-bottom: 9px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #eadcf7;
+    }
+    .filter-mini {
+      min-width: 0;
+    }
+    .filter-mini-label {
+      font-size: 6.7pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #7d57a0;
+      margin-bottom: 4px;
+    }
+    .filter-mini-box {
+      height: 25px;
+      border: 1.5px solid #d7dce3;

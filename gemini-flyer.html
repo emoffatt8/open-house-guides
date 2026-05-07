@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Open This Weekend Flier &mdash; ABODEslc</title>
+  <style>
+    @page { size: letter portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Century Gothic', 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @media print {
+      html, body { width: 8.5in; height: 11in; margin: 0; padding: 0; overflow: hidden; }
+      body { background: white; }
+      .page { box-shadow: none; border: none; }
+    }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      background: white;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden; 
+      position: relative;
+    }
+
+    /* HEADER */
+    .header {
+      background: #32143f;
+      padding: 20px 40px 15px;
+      text-align: center;
+    }
+    .header-eyebrow {
+      font-size: 9pt;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #E098FF;
+      margin-bottom: 2px;
+    }
+    .header-title {
+      font-size: 32pt;
+      font-weight: bold;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .header-sub {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #E8A820;
+    }
+
+    /* CONTENT BODY - Increased top padding to shift content down */
+    .content-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 45px 30px 0; /* Shifted down from 15px */
+    }
+
+    .intro-text { text-align: center; margin-bottom: 20px; }
+    .intro-title { font-size: 14pt; font-weight: bold; color: #32143f; margin-bottom: 2px; }
+    .intro-sub { font-size: 8.5pt; color: #666; }
+
+    /* STEP CARDS */
+    .steps-row { display: flex; gap: 15px; margin-bottom: 20px; }
+    .step-card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #eee8f5;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      background: #7d57a0;
+      border-radius: 50%;
+      color: white;
+      font-size: 8pt;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .step-title { font-size: 10pt; font-weight: bold; color: #32143f; margin-bottom: 4px; }
+    .step-desc { font-size: 8pt; color: #555; line-height: 1.35; }
+
+    /* TWO COLUMN LAYOUT */
+    .main-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; margin-bottom: 20px; }
+    .card-box {
+      background: #faf7fd;
+      border: 1px solid #eadcf7;
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .card-heading {
+      font-size: 8.5pt;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #7d57a0;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* FILTERS */
+    .filter-inputs { display: grid; grid-template-columns: 1fr 0.5fr 0.7fr 0.8fr; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 12px; }
+    .filter-item label { display: block; font-size: 6.5pt; font-weight: bold; color: #888; text-transform: uppercase; margin-bottom: 3px; }
+    .filter-box { height: 26px; border: 1px solid #d7dce3; border-radius: 6px; background: #fff; font-size: 7.5pt; display: flex; align-items: center; justify-content: center; color: #999; }
+    .btn-reset { border: 1px solid #d58cff; color: #7d57a0; background: #fff; font-weight: bold; font-size: 7pt; border-radius: 6px; display: flex; align-items: center; justify-content: center; height: 26px; }
+
+    .filter-label { font-size: 7pt; font-weight: bold; color: #7d57a0; text-transform: uppercase; margin: 10px 0 5px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+    .chip { background: #fff; border: 1px solid #d8c0ef; border-radius: 12px; padding: 3px 8px; font-size: 7pt; color: #5f4378; font-weight: 500; }
+    .chip.active { background: #d58cff; color: #32143f; border-color: #d58cff; font-weight: bold; }
+
+    /* ROUTE PLANNER */
+    .planner-badge { background: #7d57a0; color: white; border-radius: 50%; padding: 1px 6px; font-size: 7pt; margin-left: 6px; }
+    .stop-box { background: #fff; border: 1px solid #eadcf7; border-radius: 8px; padding: 10px; }
+    .stop-label { font-size: 6.5pt; font-weight: bold; color: #7d57a0; text-transform: uppercase; }
+    .stop-addr { font-size: 8.5pt; font-weight: bold; color: #32143f; margin: 2px 0; }
+    .stop-hours { font-size: 7pt; color: #666; line-height: 1.2; }
+    
+    .between-stops { text-align: center; margin: 5px 0; }
+    .leave-chip { display: inline-block; background: #e6f9ed; color: #2d8a4e; padding: 2px 10px; border-radius: 12px; font-size: 7pt; font-weight: bold; }
+    .drive-detail { display: block; font-size: 6.5pt; color: #999; margin-top: 2px; }
+
+    .route-meta { font-size: 7pt; color: #7d57a0; font-style: italic; margin-top: 10px; line-height: 1.3; }
+    .route-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-action { flex: 1; padding: 8px; border-radius: 6px; font-size: 8pt; font-weight: bold; text-align: center; }
+    .btn-fill { background: #32143f; color: #fff; }
+    .btn-outline { border: 1px solid #32143f; color: #32143f; }
+
+    /* CTA BOX */
+    .cta-card {
+      background: #f8f4fc;
+      border: 1px solid #eadcf7;
+      border-radius: 15px;
+      padding: 20px 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .cta-content { flex: 1; }
+    .cta-title { font-size: 15pt; font-weight: bold; color: #32143f; margin-bottom: 4px; }
+    .cta-desc { font-size: 9pt; color: #6f617d; line-height: 1.4; }
+    .cta-url { display: inline-block; margin-top: 8px; color: #7d57a0; font-size: 12pt; font-weight: bold; text-decoration: none; border-bottom: 2px solid #d58cff; }
+    
+    .qr-side { background: #fff; padding: 10px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); width: 110px; }
+    .qr-side img { width: 100%; display: block; margin-bottom: 5px; }
+    .qr-text { font-size: 6.5pt; font-weight: bold; color: #32143f; text-transform: uppercase; }
+
+    /* FOOTER */
+    .footer {
+      background: #32143f;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .footer img { height: 26px; }
+    .footer-text { font-size: 9.5pt; color: #E098FF; font-weight: bold; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-eyebrow">By ABODEslc</div>
+    <div class="header-title">Open This Weekend</div>
+    <div class="header-sub">Friday Apr 24 - Sun Apr 26</div>
+  </div>
+
+  <div class="content-body">
+    
+    <div class="intro-text">
+      <div class="intro-title">The weekly list that helps you find open houses fast.</div>
+      <div class="intro-sub">Check exact time windows, build a clean route, and head out with your plan already set.</div>
+    </div>
+
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Search By Hour</div>
+        <div class="step-desc">Narrow the list to homes that fit your schedule. No more clicking through every pin.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Build A Route</div>
+        <div class="step-desc">Choose your favorites and get the most efficient stop order with built-in driving times.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Take It With You</div>
+        <div class="step-desc">Open in Google Maps and keep the route handy on your phone while you're touring.</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="card-box">
+        <div class="card-heading">Filter By Time & City</div>
+        
+        <div class="filter-inputs">
+          <div class="filter-item"><label>Price</label><div class="filter-box">$ Min - Max</div></div>
+          <div class="filter-item"><label>Beds</label><div class="filter-box">Min</div></div>
+          <div class="filter-item"><label>Sort</label><div class="filter-box">Price &darr;</div></div>
+          <div class="filter-item"><label>&nbsp;</label><div class="btn-reset">Reset</div></div>
+        </div>
+
+        <div class="filter-label">1 &mdash; Pick A Day</div>
+        <div class="chip-row">
+          <span class="chip">All</span><span class="chip">Fri</span><span class="chip active">Sat</span><span class="chip">Sun</span>
+        </div>
+
+        <div class="filter-label">2 &mdash; Pick A Time</div>
+        <div class="chip-row">
+          <span class="chip">9am</span><span class="chip">10am</span><span class="chip active">11am</span><span class="chip active">12pm</span><span class="chip">1pm</span><span class="chip">2pm</span><span class="chip">3pm</span><span class="chip">4pm</span><span class="chip">5pm</span><span class="chip">6pm</span>
+        </div>
+
+        <div class="filter-label">City</div>
+        <div class="chip-row">
+          <span class="chip active">All</span>
+          <span class="chip">Bluffdale</span><span class="chip">Cottonwood Heights</span><span class="chip">Draper</span><span class="chip">Herriman</span><span class="chip">Holladay</span><span class="chip">Murray</span><span class="chip">Salt Lake City</span><span class="chip">Sandy</span><span class="chip">South Jordan</span><span class="chip">Taylorsville</span><span class="chip">West Jordan</span><span class="chip">West Valley City</span>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-heading">Route Planner <span class="planner-badge">3</span></div>
+        
+        <div class="stop-box">
+          <div class="stop-label">Stop 1</div>
+          <div class="stop-addr">3644 E Treseder View Ln #13</div>
+          <div class="stop-hours">Fri, Apr 24 &bull; 4:00-6:00 PM<br>Sat, Apr 25 &bull; 10:00-12:00 PM</div>
+        </div>
+
+        <div class="between-stops">
+          <span class="leave-chip">Leave by 12:19pm</span>
+          <span class="drive-detail">19 min drive</span>
+        </div>
+
+        <div class="stop-box">
+          <div class="stop-label">Stop 2</div>
+          <div class="stop-addr">2457 S Scenic Dr</div>
+          <div class="stop-hours">Fri, Apr 24 &bull; 4:00-7:00 PM<br>Sat, Apr 25 &bull; 10:00-12:00 PM</div>
+        </div>
+
+        <div class="between-stops">
+          <span class="leave-chip">Leave by 1:08pm</span>
+          <span class="drive-detail">22 min drive</span>
+        </div>
+
+        <div class="stop-box">
+          <div class="stop-label">Stop 3</div>
+          <div class="stop-addr">195 E North Sandrun Rd</div>
+          <div class="stop-hours">Sat, Apr 25 &bull; 11:00 AM-2:00 PM</div>
+        </div>
+
+        <div class="route-meta">
+          41 min driving &mdash; most efficient order. Stop 1: ~139 min, Stop 2: ~30 min, Stop 3: ~30 min. Leave Stop 1 by 12:19pm to stay on schedule.
+        </div>
+
+        <div class="route-actions">
+          <div class="btn-action btn-fill">Open In Google Maps</div>
+          <div class="btn-action btn-outline">Text me this route</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-content">
+        <div class="cta-title">Sign up for the weekly list</div>
+        <div class="cta-desc">Get every local open house time delivered to your inbox every Thursday, along with the <b>weekly password</b> for the planner.</div>
+        <a href="#" class="cta-url">abodeslc.com/openthisweekend</a>
+      </div>
+      <div class="qr-side">
+        <img src="file:///Users/ellenmoffatt/Library/Mobile%20Documents/com~apple~CloudDocs/File%20Generators%20%E2%80%94%20ABODEslc/Subscribe_to_OPEN_THIS_WEEKEND%201.png" alt="QR Code"/>
+        <div class="qr-text">Scan To Subscribe</div>
+      </div>
+    </div>
+
+  </div> <div class="footer">
+    <img src="file:///Users/ellenmoffatt/Library/Mobile%20Documents/com~apple~CloudDocs/File%20Generators%20%E2%80%94%20ABODEslc/Open%20This%20Weekend%20Flier/ABODEslc%20Logo%20with%20kw%20Utah%20Realtors%20(White).png" alt="ABODEslc Logo"/>
+    <div class="footer-text">(385) 355-1290 &nbsp;&middot;&nbsp; abodeslc.com</div>
+  </div>
+
+</div>
+</body>
+</html>
